@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-bannerify",
+  "version": "0.1.2",
+  "description": "Bannerify node for generating images, PDFs and videos from no-code workflows.",
+  "keywords": [
+    "bannerify",
+    "image-generation",
+    "n8n",
+    "n8n-community-node-package",
+    "no-code",
+    "pdf-generation",
+    "video-generation"
+  ],
+  "homepage": "https://bannerify.co",
+  "license": "MIT",
+  "author": {
+    "name": "Bannerify",
+    "email": "an@bannerify.co"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bannerify/n8n-nodes-bannerify.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test ./test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/BannerifyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Bannerify/Bannerify.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.3",
+    "@types/bun": "^1.5.0",
+    "eslint": "^9",
+    "n8n-workflow": "3.7.2",
+    "prettier": "^3.10.3",
+    "typescript": "5.9.3"
+  }
+}

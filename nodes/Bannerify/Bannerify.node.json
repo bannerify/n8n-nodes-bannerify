@@ -1,0 +1,10 @@
+{
+  "node": "n8n-nodes-bannerify.bannerify",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content"],
+  "resources": {
+    "credentialDocumentation": [{ "url": "https://bannerify.co/docs/integrations/n8n" }],
+    "primaryDocumentation": [{ "url": "https://bannerify.co/docs/integrations/n8n" }]
+  }
+}
