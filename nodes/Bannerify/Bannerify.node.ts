@@ -27,6 +27,10 @@ async function request<Answer>(
   })) as Answer
 }
 
+// n8n words an HTTP error by its status: the message of the API is in the description.
+const apiMessage = ({ description, message }: Error & { description?: string }) =>
+  description || message
+
 export class Bannerify implements INodeType {
   description: INodeTypeDescription = {
     displayName: "Bannerify",
@@ -182,7 +186,7 @@ export class Bannerify implements INodeType {
       } catch (error) {
         if (this.continueOnFail()) {
           returnData.push({
-            json: { error: (error as Error).message },
+            json: { error: apiMessage(error as Error & { description?: string }) },
             pairedItem: { item: itemIndex },
           })
           continue

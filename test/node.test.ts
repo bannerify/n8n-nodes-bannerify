@@ -80,7 +80,7 @@ describe("Bannerify node", () => {
 
   test("puts the error on the item when the node continues on failure", async () => {
     const { output } = await run({ operation: "createPdf", templateId: "tpl_1" }, [
-      new Error("Invalid api key"),
+      Object.assign(new Error("Bad request"), { description: "Invalid api key" }),
     ])
     expect(output).toEqual([{ error: "Invalid api key" }])
   })
