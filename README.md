@@ -17,8 +17,8 @@ In n8n, open **Settings > Community nodes**, click **Install** and enter `n8n-no
 | ------------------- | --------------------------------------- | ------------------------------------ |
 | Render Image        | `url` of a PNG, JPEG or WebP file       | Template, Format, Modifications JSON |
 | Render PDF          | `url` of a PDF file                     | Template, Modifications JSON         |
-| Render Video (beta) | `id`, `status` and `url` of an MP4 file | Template, Modifications JSON         |
-| Get Video (beta)    | `id`, `status` and, once done, `url`    | Video ID                             |
+| Render Video        | `id`, `status` and `url` of an MP4 file | Template, Modifications JSON         |
+| Get Video           | `id`, `status` and, once done, `url`    | Video ID                             |
 
 **Template** lists the templates of the workspace that owns the key. Render Video needs a video template.
 
