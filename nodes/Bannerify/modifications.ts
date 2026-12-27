@@ -1,28 +1,12 @@
-export const parseModifications = (value: unknown) => {
-  if (value === undefined || value === null || value === "") return []
-  if (Array.isArray(value)) return value
+/** The Modifications JSON of the node as the array of the API, which reads `value` by the type of the layer. */
+export const parseModifications = (input: unknown): unknown[] => {
+  if (typeof input === "string") return input.trim() ? parseModifications(JSON.parse(input)) : []
+  if (Array.isArray(input)) return input
+  if (!input || typeof input !== "object") return []
 
-  if (typeof value !== "string") {
-    if (typeof value !== "object") return []
-
-    return Object.entries(value as Record<string, unknown>).map(([name, fieldValue]) => {
-      if (fieldValue && typeof fieldValue === "object" && !Array.isArray(fieldValue)) {
-        return { name, ...(fieldValue as Record<string, unknown>) }
-      }
-      return { name, text: String(fieldValue ?? "") }
-    })
-  }
-
-  if (!value.trim()) return []
-
-  const parsed = JSON.parse(value) as unknown
-  if (Array.isArray(parsed)) return parsed
-  if (!parsed || typeof parsed !== "object") return []
-
-  return Object.entries(parsed as Record<string, unknown>).map(([name, fieldValue]) => {
-    if (fieldValue && typeof fieldValue === "object" && !Array.isArray(fieldValue)) {
-      return { name, ...(fieldValue as Record<string, unknown>) }
-    }
-    return { name, text: String(fieldValue ?? "") }
-  })
+  return Object.entries(input).map(([name, value]) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? { name, ...value }
+      : { name, value },
+  )
 }

@@ -28,12 +28,13 @@ Each image or PDF counts as one generation. Each second of a video counts as one
 
 ## Modifications JSON
 
-Use an object whose keys are layer names:
+Use an object whose keys are layer names. A plain value sets the main field of the layer, such as the text of a text layer or the URL of an image. An object sets several fields:
 
 ```json
 {
   "headline": "{{ $json.title }}",
-  "photo": { "src": "{{ $json.imageUrl }}" }
+  "photo": "{{ $json.imageUrl }}",
+  "badge": { "text": "New", "color": "#ff5733" }
 }
 ```
 

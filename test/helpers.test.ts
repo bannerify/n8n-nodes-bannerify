@@ -13,17 +13,17 @@ describe("parseModifications", () => {
     expect(parseModifications("   ")).toEqual([])
   })
 
-  test("object shorthand maps keys to text modifications", () => {
+  test("object shorthand gives each value to the main field of the layer", () => {
     expect(parseModifications('{"headline":"Hello","price":"29"}')).toEqual([
-      { name: "headline", text: "Hello" },
-      { name: "price", text: "29" },
+      { name: "headline", value: "Hello" },
+      { name: "price", value: "29" },
     ])
   })
 
-  test("object input maps keys to text modifications", () => {
+  test("object input keeps the type of each value", () => {
     expect(parseModifications({ headline: "Hello", price: 29 })).toEqual([
-      { name: "headline", text: "Hello" },
-      { name: "price", text: "29" },
+      { name: "headline", value: "Hello" },
+      { name: "price", value: 29 },
     ])
   })
 
@@ -38,8 +38,8 @@ describe("parseModifications", () => {
     ])
   })
 
-  test("null value becomes empty text", () => {
-    expect(parseModifications('{"key":null}')).toEqual([{ name: "key", text: "" }])
+  test("a null value stays null, which the API reads as empty", () => {
+    expect(parseModifications('{"key":null}')).toEqual([{ name: "key", value: null }])
   })
 })
 

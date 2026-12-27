@@ -49,7 +49,7 @@ describe("Bannerify node", () => {
     expect(requests[0]).toMatchObject({
       method: "POST",
       url: "https://api.example.com/v1/templates/createStoredImage",
-      body: { templateId: "tpl_1", format: "webp", modifications: [{ name: "a", text: "b" }] },
+      body: { templateId: "tpl_1", format: "webp", modifications: [{ name: "a", value: "b" }] },
     })
   })
 
