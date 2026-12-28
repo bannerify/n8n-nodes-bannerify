@@ -34,7 +34,7 @@ Use an object whose keys are layer names. A plain value sets the main field of t
 {
   "headline": "{{ $json.title }}",
   "photo": "{{ $json.imageUrl }}",
-  "badge": { "text": "New", "color": "#ff5733" }
+  "badge": { "text": "New", "style": { "color": "#ff5733" } }
 }
 ```
 
